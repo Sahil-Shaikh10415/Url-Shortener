@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        <% if (typeof id !== 'undefined' && id) { %>
+        <p>URL Generated: http://localhost:3000/<%= id %></p>
+        <% } %>
+    </h1>
+    <h1>URL Shortener</h1>
+    <div>
+        <form method="post" action="/url">
+            <label>Enter your Orignal URL</label>
+            <input type="text" name="url" placeholder="www.example.com">
+            <br>
+            <button type="submit">Genrate</button>
+        </form>
+    </div>
+</body>
+</html>
