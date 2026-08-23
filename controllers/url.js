@@ -14,7 +14,7 @@ async function generateShortUrl(req, res) {
     });
 
     await newUrl.save();
-        return res.status(201).render('home', { id: shortId });
+        return res.status(201).render('home', { id: shortId, urls: [newUrl] });
 }
 
 async function handleGetAnalytics(req, res) {

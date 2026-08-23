@@ -3,6 +3,7 @@ const connectDB = require('./connect');
 const path = require('path');
 const urlRoutes = require('./routes/url');
 const staticRoutes = require('./routes/staticRouter');
+const userRoutes = require('./routes/user');
 const Url = require('./models/url');
 
 const port = 3000;
@@ -17,6 +18,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/url', urlRoutes);
+app.use('/user', userRoutes);
 app.use('/', staticRoutes);
 
 app.get('/test', async (req, res) => {
