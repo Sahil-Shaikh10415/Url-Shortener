@@ -3,7 +3,9 @@ const router = express.Router();
 const Url = require('../models/url');
 
 router.get('/', async (req, res) => {
-    const allUrls = await Url.find({});
+    if(!req.user) res.render('login');
+
+    const allUrls = await Url.find({createdBy: req.user._id});
 
   res.render('home', { urls: allUrls });
 });

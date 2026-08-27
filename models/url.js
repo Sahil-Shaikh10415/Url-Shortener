@@ -15,7 +15,12 @@ const urlSchema = new schema({
         timestamp: {
             type: Number
         }
-    }]
+    }],
+
+    createdBy: {
+        type: schema.Types.ObjectId,
+        ref: 'User',
+    }
 }, { timestamps: true });
 
 const Url = mongoose.model('Url', urlSchema);

@@ -5,6 +5,8 @@ const urlRoutes = require('./routes/url');
 const staticRoutes = require('./routes/staticRouter');
 const userRoutes = require('./routes/user');
 const Url = require('./models/url');
+const cookieParser = require('cookie-parser');
+const { restrictToLoginUsersOnly, checkAuth } = require('./middlewares/auth');
 
 const port = 3000;
 const app = express();
@@ -16,10 +18,11 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
-app.use('/url', urlRoutes);
+app.use('/url', restrictToLoginUsersOnly, urlRoutes);
 app.use('/user', userRoutes);
-app.use('/', staticRoutes);
+app.use('/', checkAuth, staticRoutes);
 
 app.get('/test', async (req, res) => {
   const urls = await Url.find({});

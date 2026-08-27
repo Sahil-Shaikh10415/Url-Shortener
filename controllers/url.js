@@ -10,7 +10,8 @@ async function generateShortUrl(req, res) {
     const newUrl = new Url({
         shortId: shortId,
         redirectUrl: body.url,
-        visitHistory: []
+        visitHistory: [],
+        createdBy: req.user ? req.user._id : null
     });
 
     await newUrl.save();
